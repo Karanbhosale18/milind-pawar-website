@@ -1,0 +1,532 @@
+<!DOCTYPE html>
+<html lang="mr">
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Registration Form - Banjara Seva Sangh</title>
+    <link rel="stylesheet" href="../assets/css/formstyle.css">
+    <style>
+       
+   
+        body { top: 0 !important; }
+        .goog-te-banner-frame.skiptranslate { display: none !important; }
+        .goog-te-gadget-icon { display: none !important; }
+
+
+        .loading-overlay {
+            display: none;
+            position: fixed;
+            top: 0; left: 0;
+            width: 100%; height: 100%;
+            background: rgba(0,0,0,0.5);
+            z-index: 9999;
+            justify-content: center;
+            align-items: center;
+        }
+        .loading-overlay.active { display: flex; }
+        .loading-spinner {
+            background: #fff;
+            padding: 30px 50px;
+            border-radius: 12px;
+            text-align: center;
+            font-size: 1.1rem;
+        }
+        .loading-spinner::before {
+            content: "";
+            display: block;
+            width: 40px; height: 40px;
+            margin: 0 auto 15px;
+            border: 4px solid #ddd;
+            border-top-color: #000;
+            border-radius: 50%;
+            animation: spin 0.8s linear infinite;
+        }
+        @keyframes spin { to { transform: rotate(360deg); } }
+        .form-message {
+            display: none;
+            padding: 15px 20px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            font-weight: 600;
+            text-align: center;
+        }
+        .form-message.success {
+            display: block;
+            background: #d4edda;
+            color: #155724;
+            border: 1px solid #c3e6cb;
+        }
+        .form-message.error {
+            display: block;
+            background: #f8d7da;
+            color: #721c24;
+            border: 1px solid #f5c6cb;
+        }
+    </style>
+</head>
+<body>
+
+
+<div class="loading-overlay" id="loadingOverlay">
+    <div class="loading-spinner">सबमिट होत आहे...</div>
+</div>
+
+<div>
+    <img src="../assets/images/formImg.png" class="form-img" alt="">
+</div>
+
+<div class="container">
+
+    <div class="lang-box">
+    <label>भाषा निवडा:</label>
+    <div id="google_translate_element"></div>
+</div>
+
+
+
+    <h2>मूलभूत माहिती (Basic Information)</h2>
+    
+    <div class="form-message" id="formMessage"></div>
+
+    <form id="registrationForm" action="https://sheetdb.io/api/v1/n2cih0tt3xtmq" method="POST" enctype="multipart/form-data">
+        <div class="form-grid">
+            <div class="form-group">
+                <label>१. महानगरपालिका निवडा: <span>*</span></label>
+                <select name="data[Metropolitan_Municipality]" id="Metropolitan_Municipality" required>
+                    <option value="">-- महानगरपालिका निवडा --</option>
+                    <option value="मुंबई">मुंबई</option>
+                    <option value="ठाणे">ठाणे</option>
+                    <option value="भिवंडी-निजामपूर">भिवंडी-निजामपूर </option>
+                    <option value="मिरा-भाईंदर">मिरा-भाईंदर</option>
+                    <option value="वसई-विरार">वसई-विरार</option>
+                    <option value="कल्याण-डोंबिवली">कल्याण-डोंबिवली</option>
+                    <option value="उल्हासनगर">उल्हासनगर</option>
+                    <option value="नवी मुंबई">नवी मुंबई</option>
+                    <option value="पनवेल">पनवेल</option>
+                </select>
+            </div>
+        <div class="form-group">
+                <label>१. नगरपरिषद निवडा: <span>*</span></label>
+                <select name="data[City_Council]" id="City_Council" required>
+                    <option value="">-- नगरपरिषद निवडा --</option>
+                    <option value="कुळगाव-बदलापूर">कुळगाव-बदलापूर</option>
+                    <option value="अंबरनाथ">अंबरनाथ</option>
+                    <option value="कर्जत">कर्जत</option>
+                    <option value="नेरळ-माथेरान">नेरळ-माथेरान</option>
+                    <option value="रसायनी">रसायनी</option>
+                    <option value="उरण">उरण</option>
+                    <option value="अलिबाग">अलिबाग</option>
+                    <option value="पेण">पेण</option>
+                    <option value="खोपोली-खालापूर">खोपोली-खालापूर</option>
+                </select>
+            </div>
+
+
+            <div class="form-group">
+                <label>२. पूर्ण नाव: <span>*</span></label>
+                <input type="text" name="data[fullName]" id="fullName" placeholder="तुमचे पूर्ण नाव" required>
+            </div>
+
+            <div class="form-group">
+                <label>३. जन्म तारीख: <span>*</span></label>
+                <input type="date" name="data[dob]" id="dob" required style="width: 300px;">
+            </div>
+
+            <div class="form-group">
+                <div style="display:flex; gap: 10px;">
+                    <div style="flex: 1;">
+                        <label>४. वय: <span>*</span></label>
+                        <input type="number" name="data[age]" id="age" style="width: 300px; margin-top: 5px;" required>
+                    </div>
+                    <div class="form-group">
+                        <label style="margin-left: 0px;">५. लिंग: <span>*</span></label>
+                        <select name="data[gender]" id="gender" required size="1px">
+                            <option value="">-- निवडा --</option>
+                            <option value="पुरुष">पुरुष</option>
+                            <option value="स्त्री">स्त्री</option>
+                            <option value="इतर">इतर</option>
+                        </select>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="form-group full-width">
+            <label>६. शैक्षणिक पात्रता: <span>*</span></label>
+            <input type="text" name="data[education]" id="education" required>
+        </div>
+
+        <div class="form-group full-width">
+            <label>७. व्यवसाय: <span>*</span></label>
+            <select name="data[occupation]" id="occupation" required>
+                <option value="">-- व्यवसाय निवडा --</option>
+                <option value="डॉक्टर">डॉक्टर</option>
+                <option value="शिक्षक">शिक्षक</option>
+                <option value="शेतकरी">शेतकरी</option>
+                <option value="अभियंता">अभियंता</option>
+                <option value="वकील">वकील</option>
+                <option value="नर्स">नर्स</option>
+                <option value="डेंटिस्ट">डेंटिस्ट</option>
+                <option value="लेखापाल">लेखापाल</option>
+                <option value="कलाकार">कलाकार</option>
+                <option value="संगणक प्रोग्रामर">संगणक प्रोग्रामर</option>
+                <option value="इलेक्ट्रिशियन">इलेक्ट्रिशियन</option>
+                <option value="प्लंबर">प्लंबर</option>
+                <option value="चालक">चालक</option>
+                <option value="मजूर">मजूर</option>
+                <option value="व्यवस्थापक">व्यवस्थापक</option>
+                <option value="प्राध्यापक">प्राध्यापक</option>
+                <option value="वैद्यकीय परिचारिका">वैद्यकीय परिचारिका</option>
+                <option value="पोलिस अधिकारी">पोलिस अधिकारी</option>
+                <option value="दंतवैद्य">दंतवैद्य</option>
+                <option value="वेब विकसक">वेब विकसक</option>
+                <option value="डाटा वैज्ञानिक">डाटा वैज्ञानिक</option>
+                <option value="डिझायनर">डिझायनर</option>
+                <option value="फेरीवाला">फेरीवाला</option>
+                <option value="न्यायाधीश">न्यायाधीश</option>
+                <option value="दुकानदार">दुकानदार</option>
+                <option value="सोनार">सोनार</option>
+                <option value="सुतार">सुतार</option>
+                <option value="लोहार">लोहार</option>
+                <option value="बोटमन">बोटमन</option>
+                <option value="औषध विक्रेता">औषध विक्रेता</option>
+                <option value="टपालवाहक">टपालवाहक</option>
+                <option value="बँक अधिकारी">बँक अधिकारी</option>
+                <option value="शेती सलाहकार">शेती सलाहकार</option>
+                <option value="इतर">इतर</option>
+            </select>
+        </div>
+
+        <div class="form-group full-width">
+            <label>८. संपूर्ण पत्ता: <span>*</span></label>
+            <textarea rows="2" name="data[address]" id="address" required></textarea>
+        </div>
+
+        <div class="form-group">
+            <label>९. मोबाईल नंबर: <span>*</span></label>
+            <input type="text" name="data[mobile]" id="mobile" maxlength="10" required>
+        </div>
+
+        <div class="form-group">
+            <label>१०. व्हाट्सअप नंबर: <span>*</span></label>
+            <input type="text" name="data[whatsapp]" id="whatsapp" maxlength="10" required>
+        </div>
+
+        <div class="form-group full-width">
+            <label>११. ई-मेल आयडी: <span>*</span></label>
+            <input type="email" name="data[email]" id="email" required>
+        </div>
+
+        <div class="form-group">
+            <label>१२. पासपोर्ट साईज फोटो: <span>*</span></label>
+            <input type="file" name="data[photo]" id="photo" accept="image/*" required style="width: 200px; height: 30px;">
+        </div>
+
+        <div class="form-group">
+            <label>१३. ओळखपत्र अपलोड करा: <span>*</span></label>
+            <input type="file" name="data[idCard]" id="idCard" required>
+        </div>
+
+        <h3>सामाजिक कामाचा अनुभव</h3>
+        
+        <div class="form-group">
+            <label>१४. आपण ऑल इंडिया बंजारा सेवा संघात काम केले आहे का? <span>*</span></label>
+            <div class="radio-group">
+                <label><input type="radio" name="data[workedInSangh]" value="होय"> होय</label>
+                <label><input type="radio" name="data[workedInSangh]" value="नाही" required> नाही</label>
+            </div>
+        </div>
+
+        <div class="form-group">
+            <label>१५. केले असल्यास - पूर्वीचे किंवा सध्याचे पद :</label>
+            <input type="text" name="data[previousPosition]" id="previousPosition">
+        </div>
+
+        <div class="form-group">
+            <label>१६. इतर बंजारा संघटना/ राजकीय पक्षात काम केले आहे का? <span>*</span></label>
+            <div class="radio-group">
+                <label><input type="radio" name="data[workedInOtherOrg]" value="होय"> होय</label>
+                <label><input type="radio" name="data[workedInOtherOrg]" value="नाही" required> नाही</label>
+            </div>
+        </div>
+
+        <div class="form-grid">
+            <div class="form-group">
+                <label>१८. कामाची सुरुवात वर्ष: <span>*</span></label>
+                <input type="number" name="data[workStartYear]" id="workStartYear" placeholder="YYYY">
+            </div>
+            <div class="form-group">
+                <label>१९. एकूण सामाजिक कामांचा अनुभव (वर्षात): <span>*</span></label>
+                <input type="number" name="data[totalExperience]" id="totalExperience">
+            </div>
+        </div>
+
+        <div class="form-group">
+            <label>२०. सामाजिक कामाचे मुख्य क्षेत्र : <span>*</span></label>
+            <div class="checkbox-item">
+        <input type="checkbox" name="workAreas" value="शिक्षण"> शिक्षण
+        </div>
+
+        <div class="checkbox-item">
+        <input type="checkbox" name="workAreas" value="आरक्षण / कायदेशीर प्रश्न"> आरक्षण / कायदेशीर प्रश्न
+        </div>
+
+        <div class="checkbox-item">
+        <input type="checkbox" name="workAreas" value="युवा संघटन"> युवा संघटन
+        </div>
+
+        <div class="checkbox-item">
+        <input type="checkbox" name="workAreas" value="महिला सबलीकरण"> महिला सबलीकरण
+        </div>
+
+        <div class="checkbox-item">
+        <input type="checkbox" name="workAreas" value="राजकीय व सामाजिक नेतृत्व"> राजकीय व सामाजिक नेतृत्व
+        </div>
+
+        <div>
+        <div class="checkbox-item">
+        <input type="checkbox" name="workAreas" value="इतर"> इतर
+        <input type="text" name="workAreasOther" id="workAreasOther" placeholder="इतर क्षेत्र लिहा" style="height: 10px;"> 
+        </div>
+
+        <input type="hidden" name="workAreasCombined" id="workAreasCombined"><br>
+        </div>
+
+        <div class="form-group">
+            <label>२१. विविध संघटनात केलेले काम: <span>*</span></label>
+            <textarea rows="3" name="data[workDescription]" id="workDescription"></textarea>
+        </div>
+
+        <div class="form-group">
+            <label>२२. कार्य अहवाल / कागदपत्रे Upload (Max 3 files, 5MB each):</label>
+            <input type="file" name="data[documents]" id="documents" multiple>
+        </div>
+
+        <h3>नेटवर्क व संघटनात्मक सामर्थ्य</h3>
+
+        <div class="form-group">
+            <label>२३. तुमच्या महानगरपालिका / नगरपरिषद यांत किती ठिकाणी तुमचा संपर्क आहे? <span>*</span></label>
+            <input type="number" name="data[contactPlaces]" id="contactPlaces">
+        </div>
+
+        <div class="form-group">
+            <label>२४. तुमच्यासोबत कार्यरत असलेल्या कार्यकर्त्यांची संख्या: <span>*</span></label>
+            <input type="number" name="data[activeWorkers]" id="activeWorkers">
+        </div>
+
+        <button type="submit" class="submit-btn">सबमिट करा</button>
+    </form>
+</div>
+
+<br>
+<div class="container-footer">
+    <div class="note-box">
+        <strong>टीप :</strong>  पद नाव नोंदणी अर्ज लिंक १ मार्च २०२६ ते १५ मार्च २०२६ सायंकाळी ५ पर्यंत चालू असेल.
+    </div>
+    <div class="guidelines">
+        <strong>अर्जदार मार्गदर्शक सूचना:</strong>
+        <ol>
+            <li>अर्जदार सदर महानगरपालिका / नगरपरिषद मधील रहिवासी असावा.</li>
+            <li>बंजारा समाजाच्या संघटन बांधणी विषयावर किमान ५ वर्षांचा अनुभव असावा.</li>
+            <li>वरील सर्व माहिती अचूक भरावी.</li>
+        </ol>
+    </div>
+</div>
+
+<script>
+// ============================================================
+//  CONFIGURATION — Change this URL to your backend server
+// ============================================================
+const API_BASE_URL = "http://localhost:3000";
+// For production, use your deployed URL, e.g.:
+// const API_BASE_URL = "https://your-server.onrender.com";
+
+// ============================================================
+//  FORM SUBMISSION
+// ============================================================
+const form = document.getElementById("registrationForm");
+const msgDiv = document.getElementById("formMessage");
+const loadingOverlay = document.getElementById("loadingOverlay");
+
+form.addEventListener("submit", async function (e) {
+    e.preventDefault();
+
+    msgDiv.className = "form-message";
+    msgDiv.textContent = "";
+    msgDiv.style.display = "none";
+
+    const formData = new FormData();
+
+    // Text fields
+    formData.append("Metropolitan_Municipality", document.getElementById("Metropolitan_Municipality").value);
+    formData.append("City_Council", document.getElementById("City_Council").value);
+    formData.append("fullName", document.getElementById("fullName").value);
+    formData.append("dob", document.getElementById("dob").value);
+    formData.append("age", document.getElementById("age").value);
+    formData.append("gender", document.getElementById("gender").value);
+    formData.append("education", document.getElementById("education").value);
+    formData.append("occupation", document.getElementById("occupation").value);
+    formData.append("address", document.getElementById("address").value);
+    formData.append("mobile", document.getElementById("mobile").value);
+    formData.append("whatsapp", document.getElementById("whatsapp").value);
+    formData.append("email", document.getElementById("email").value);
+
+    // Radio buttons
+    const workedInSangh = document.querySelector('input[name="data\\[workedInSangh\\]"]:checked');
+formData.append("workedInSangh", workedInSangh ? workedInSangh.value : "नाही");
+
+    formData.append("previousPosition", document.getElementById("previousPosition").value);
+
+    const workedInOtherOrg = document.querySelector('input[name="data\\[workedInOtherOrg\\]"]:checked');
+formData.append("workedInOtherOrg", workedInOtherOrg ? workedInOtherOrg.value : "नाही");
+
+    formData.append("workStartYear", document.getElementById("workStartYear").value);
+    formData.append("totalExperience", document.getElementById("totalExperience").value);
+
+    // Checkboxes as JSON array
+        // ✅ Fixed code
+        const workAreaCheckboxes = document.querySelectorAll('input[name="workAreas"]:checked');
+        let workAreasCombined = Array.from(workAreaCheckboxes).map(cb => cb.value).join(", ");
+
+        // Include "Other" field if filled
+        const workAreasOther = document.getElementById("workAreasOther").value.trim();
+        if(workAreasOther) {
+            workAreasCombined += (workAreasCombined ? ", " : "") + workAreasOther;
+        }
+
+        formData.append("workAreasCombined", workAreasCombined);
+
+
+    formData.append("workDescription", document.getElementById("workDescription").value);
+    formData.append("contactPlaces", document.getElementById("contactPlaces").value);
+    formData.append("activeWorkers", document.getElementById("activeWorkers").value);
+
+    // Files
+    const photoFile = document.getElementById("photo").files[0];
+    if (photoFile) formData.append("photo", photoFile);
+
+    const idCardFile = document.getElementById("idCard").files[0];
+    if (idCardFile) formData.append("idCard", idCardFile);
+
+    const docFiles = document.getElementById("documents").files;
+    for (let i = 0; i < docFiles.length; i++) {
+        formData.append("documents", docFiles[i]);
+    }
+
+    // Show loading
+    loadingOverlay.classList.add("active");
+
+    try {
+
+
+        const response = await fetch(`${API_BASE_URL}/api/register`, {
+            method: "POST",
+            body: formData,
+        });
+            // ============================================================
+// Send data to SheetDB (only text fields)
+// ============================================================
+try {
+    const sheetData = {
+        Metropolitan_Municipality: document.getElementById("Metropolitan_Municipality").value,
+        City_Council: document.getElementById("City_Council").value,
+        fullName: document.getElementById("fullName").value,
+        dob: document.getElementById("dob").value,
+        age: document.getElementById("age").value,
+        gender: document.getElementById("gender").value,
+        education: document.getElementById("education").value,
+        occupation: document.getElementById("occupation").value,
+        address: document.getElementById("address").value,
+        mobile: document.getElementById("mobile").value,
+        whatsapp: document.getElementById("whatsapp").value,
+        email: document.getElementById("email").value
+        
+    };
+
+    fetch("https://sheetdb.io/api/v1/n2cih0tt3xtmq", {
+        method: "POST",
+        headers: {
+            "Content-Type": "application/json"
+        },
+        body: JSON.stringify({ data: sheetData })
+    });
+} catch (sheetErr) {
+    console.error("SheetDB error:", sheetErr);
+}
+
+
+
+        const result = await response.json();
+
+        if (result.success) {
+            msgDiv.className = "form-message success";
+            msgDiv.textContent = "✅ " + result.message;
+            msgDiv.style.display = "block";
+            form.reset();
+            window.scrollTo({ top: 0, behavior: "smooth" });
+        } else {
+            msgDiv.className = "form-message error";
+            msgDiv.textContent = "❌ " + (result.message || "काहीतरी चूक झाली.");
+            msgDiv.style.display = "block";
+        }
+    } catch (err) {
+        console.error("Submit error:", err);
+        msgDiv.className = "form-message error";
+        msgDiv.textContent = "❌ सर्व्हरशी संपर्क होऊ शकला नाही. कृपया पुन्हा प्रयत्न करा.";
+        msgDiv.style.display = "block";
+    } finally {
+        loadingOverlay.classList.remove("active");
+    }
+});
+
+// Auto-calculate age from DOB
+document.getElementById("dob").addEventListener("change", function () {
+    const dob = new Date(this.value);
+    const today = new Date();
+    let age = today.getFullYear() - dob.getFullYear();
+    const m = today.getMonth() - dob.getMonth();
+    if (m < 0 || (m === 0 && today.getDate() < dob.getDate())) age--;
+    if (age >= 0) document.getElementById("age").value = age;
+});
+
+function collectCheckboxes() {
+    let selected = [];
+
+    document.querySelectorAll('input[name="workAreas"]:checked').forEach(cb => {
+        selected.push(cb.value);
+    });
+
+    document.getElementById("workAreasCombined").value = selected.join(", ");
+}
+
+
+</script>
+<script type="text/javascript">
+    // ============================================================
+// GOOGLE TRANSLATE
+// ============================================================
+function googleTranslateElementInit() {
+    new google.translate.TranslateElement({
+        pageLanguage: 'mr',           // Your default page language
+        includedLanguages: 'en,hi,mr', // Only English, Hindi, Marathi
+        layout: google.translate.TranslateElement.InlineLayout.SIMPLE,
+        autoDisplay: true
+    }, 'google_translate_element');
+
+    // Hide Google banner and floating icon dynamically
+    const hideGT = setInterval(() => {
+        const banner = document.querySelector('.goog-te-banner-frame.skiptranslate');
+        const icon = document.querySelector('.goog-te-gadget-icon');
+        if (banner) banner.style.display = 'none';
+        if (icon) icon.style.display = 'none';
+    }, 300);
+
+    // Stop checking after 5 seconds
+    setTimeout(() => clearInterval(hideGT), 4000);
+}
+</script>
+
+<script type="text/javascript" src="https://translate.google.com/translate_a/element.js?cb=googleTranslateElementInit"></script>
+</body>
+</html>
